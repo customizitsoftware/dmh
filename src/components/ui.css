@@ -1,0 +1,165 @@
+/* Zero-specificity (:where) so page-level CSS modules can always override these. */
+:where(.ui-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--animation-duration-fast), box-shadow var(--animation-duration-fast),
+    background var(--animation-duration-fast), opacity var(--animation-duration-fast);
+}
+:where(.ui-btn:hover:not(:disabled)) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+:where(.ui-btn:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:where(.ui-btn-md) {
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+}
+:where(.ui-btn-sm) {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+}
+:where(.ui-btn-lg) {
+  padding: 0.95rem 1.75rem;
+  font-size: 1.05rem;
+}
+:where(.ui-btn-primary) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+:where(.ui-btn-secondary) {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+:where(.ui-btn-outline) {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+:where(.ui-btn-ghost) {
+  background: transparent;
+  color: var(--primary);
+}
+
+:where(.ui-input),
+:where(.ui-textarea),
+:where(.ui-select) {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  transition: border-color var(--animation-duration-fast), box-shadow var(--animation-duration-fast);
+}
+:where(.ui-textarea) {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.5;
+}
+:where(.ui-input:focus),
+:where(.ui-textarea:focus),
+:where(.ui-select:focus) {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+:where(.ui-input:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+:where(.ui-check),
+:where(.ui-radio) {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+:where(.ui-progress) {
+  width: 100%;
+  height: 0.6rem;
+  background: var(--muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+:where(.ui-progress-bar) {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  transition: width var(--animation-duration-slow) ease-out;
+}
+
+:where(.ui-spinner) {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ui-spin 0.7s linear infinite;
+}
+:where(.ui-spinner-sm) {
+  width: 1rem;
+  height: 1rem;
+}
+:where(.ui-spinner-md) {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+:where(.ui-spinner-lg) {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-width: 3px;
+}
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+.ui-accordion-trigger {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--spacing-4) 0;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+.ui-accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+.ui-accordion-trigger::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.ui-accordion-item[open] > .ui-accordion-trigger::after {
+  content: "–";
+}
+.ui-accordion-content {
+  padding: 0 0 var(--spacing-4);
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}

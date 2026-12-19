@@ -1,0 +1,160 @@
+.wrapper {
+  scroll-margin-top: 5rem;
+}
+
+.progressBlock {
+  margin-bottom: var(--spacing-4);
+}
+
+.progressLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.progressTitle {
+  color: var(--primary);
+  text-align: right;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.required {
+  color: var(--error);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  cursor: pointer;
+  line-height: 1.4;
+  transition: border-color var(--animation-duration-fast), background var(--animation-duration-fast);
+}
+
+.option:hover {
+  border-color: var(--accent);
+}
+
+.declaration {
+  align-items: center;
+}
+
+.declarationLead {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: 1.15rem;
+  color: var(--foreground);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-2);
+}
+
+.gold {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 700;
+}
+
+.submitError {
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+  font-weight: 600;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.success {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-8) var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  line-height: 1.6;
+  scroll-margin-top: 5rem;
+}
+
+.success p {
+  margin: 0;
+}
+
+.successTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: 1.9rem;
+  color: var(--primary);
+}
+
+.successSign {
+  margin-top: var(--spacing-3) !important;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--spacing-8);
+  }
+}

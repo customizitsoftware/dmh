@@ -1,0 +1,8 @@
+import React from "react";
+
+export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
+  ({ className, ...props }, ref) => (
+    <input ref={ref} className={["ui-input", className].filter(Boolean).join(" ")} {...props} />
+  ),
+);
+Input.displayName = "Input";

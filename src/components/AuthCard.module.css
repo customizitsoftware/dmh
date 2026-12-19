@@ -1,0 +1,83 @@
+.page {
+  background: var(--surface);
+  padding: var(--spacing-8) var(--spacing-4) var(--spacing-16);
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-8) var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.bannerError,
+.bannerSuccess {
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.bannerError {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.bannerSuccess {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+.footer {
+  margin-top: var(--spacing-2);
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--muted-foreground);
+}
+
+.footer a {
+  color: var(--primary);
+  font-weight: 700;
+}
