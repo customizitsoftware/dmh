@@ -342,3 +342,53 @@ export async function updateOwnProfile(fullName: string, phone: string): Promise
 }
 
 export const reloadProfile = loadProfile;
+
+/** Uploads a file to the private "submissions" bucket. The path must start with the student's own id. */
+export async function uploadSubmissionFile(file: File): Promise<string> {
+  const s = state.session;
+  const token = await getToken();
+  if (!s || !token) throw new Error("Please log in again.");
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = `${s.user.id}/${Date.now()}-${safeName}`;
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/storage/v1/object/submissions/${path}`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": file.type || "application/octet-stream",
+      },
+      body: file,
+    });
+  } catch {
+    throw new Error("Network problem. Check your connection and try again.");
+  }
+  if (!res.ok) throw new Error("The file could not be uploaded. Files must be 10 MB or smaller.");
+  return path;
+}
+
+/** Gives a temporary link to open a private submission file. */
+export async function submissionFileUrl(path: string): Promise<string> {
+  const token = await getToken();
+  if (!token) throw new Error("Please log in again.");
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/submissions/${path}`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ expiresIn: 600 }),
+    });
+  } catch {
+    throw new Error("Network problem. Check your connection and try again.");
+  }
+  if (!res.ok) throw new Error("Couldn't open that file.");
+  const json = (await res.json()) as { signedURL?: string };
+  if (!json.signedURL) throw new Error("Couldn't open that file.");
+  const rel = json.signedURL.startsWith("/storage/v1") ? json.signedURL : `/storage/v1${json.signedURL}`;
+  return `${SUPABASE_URL}${rel}`;
+}
