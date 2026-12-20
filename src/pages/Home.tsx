@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { Button } from "../components/Button";
+import { ApplyCta } from "../components/ApplyCta";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/Accordion";
 import styles from "./Home.module.css";
 
@@ -60,9 +61,7 @@ export default function HomePage() {
             discover your purpose and learn how to set meaningful goals for your life.
           </p>
           <div className={styles.heroActions}>
-            <Button asChild size="lg" className={styles.goldButton}>
-              <Link to="/apply">Apply for Mentorship</Link>
-            </Button>
+            <ApplyCta size="lg" className={styles.goldButton} />
             <Button asChild size="lg" variant="outline" className={styles.ghostLight}>
               <Link to="/programme">See the Programme</Link>
             </Button>
@@ -137,9 +136,7 @@ export default function HomePage() {
         <div className={styles.ctaInner}>
           <h2 className={styles.ctaTitle}>Ready to begin your 30 days?</h2>
           <p className={styles.ctaText}>Join the selected few and take the next step in your journey with God.</p>
-          <Button asChild size="lg" className={styles.goldButton}>
-            <Link to="/apply">Apply for Mentorship</Link>
-          </Button>
+          <ApplyCta size="lg" className={styles.goldButton} />
         </div>
       </section>
     </>

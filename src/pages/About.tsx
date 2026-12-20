@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { Button } from "../components/Button";
+import { ApplyCta } from "../components/ApplyCta";
 import styles from "./About.module.css";
 
 const PILLARS = [
@@ -142,9 +143,7 @@ export default function AboutPage() {
           <p className={styles.bannerLine}>
             DMH — Building spiritually. Discovering purpose. Developing leaders. Achieving goals.
           </p>
-          <Button asChild size="lg" className={styles.gold}>
-            <Link to="/apply">Apply for Mentorship</Link>
-          </Button>
+          <ApplyCta size="lg" className={styles.gold} />
         </div>
       </section>
     </>

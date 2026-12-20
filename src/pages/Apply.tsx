@@ -4,6 +4,7 @@ import { ApplicationForm } from "../components/ApplicationForm";
 import { Button } from "../components/Button";
 import { Spinner } from "../components/Spinner";
 import { reloadProfile, rpc, useAuth } from "../helpers/supabaseAuth";
+import { isStaffRole, useOpenProgramme } from "../helpers/useOpenProgramme";
 import dash from "../components/Dashboard.module.css";
 import styles from "./Apply.module.css";
 
@@ -18,6 +19,7 @@ const STATUS_TEXT: Record<Existing["status"], string> = {
 function ApplyGate() {
   const auth = useAuth();
   const uid = auth.session?.user.id;
+  const open = useOpenProgramme();
   const [existing, setExisting] = useState<Existing | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
@@ -75,6 +77,45 @@ function ApplyGate() {
     );
   }
 
+  if (isStaffRole(auth.profile.role)) {
+    return (
+      <div className={dash.card}>
+        <h2 className={dash.cardTitle}>Admin accounts don't apply</h2>
+        <p className={dash.muted}>Applications are for students. Use the admin dashboard to manage applications and programmes.</p>
+        <div>
+          <Button asChild>
+            <Link to="/admin">Go to admin dashboard</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (open.loading) {
+    return (
+      <div className={dash.centerMsg}>
+        <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  if (!open.programme) {
+    return (
+      <div className={dash.card}>
+        <h2 className={dash.cardTitle}>Applications are closed</h2>
+        <p className={dash.muted}>
+          No programme is open for applications right now. Please check back soon, or contact the DMH team to be told when the next
+          programme opens.
+        </p>
+        <div>
+          <Button asChild variant="outline">
+            <Link to="/portal">Go to my portal</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (error) return <p className={dash.error}>{error}</p>;
 
   if (existing === undefined) {
@@ -110,13 +151,20 @@ function ApplyGate() {
   }
 
   return (
-    <ApplicationForm
-      initial={{
-        fullName: auth.profile.full_name,
-        whatsappNumber: auth.profile.phone ?? "",
-        email: auth.profile.email ?? "",
-      }}
-    />
+    <>
+      <div className={dash.card} style={{ marginBottom: "var(--spacing-4)" }}>
+        <span className={dash.appMeta}>You are applying for</span>
+        <h2 className={dash.cardTitle}>{open.programme.title}</h2>
+        {open.programme.description && <p className={dash.muted}>{open.programme.description}</p>}
+      </div>
+      <ApplicationForm
+        initial={{
+          fullName: auth.profile.full_name,
+          whatsappNumber: auth.profile.phone ?? "",
+          email: auth.profile.email ?? "",
+        }}
+      />
+    </>
   );
 }
 

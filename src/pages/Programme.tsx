@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { Button } from "../components/Button";
+import { ApplyCta } from "../components/ApplyCta";
 import styles from "./Home.module.css";
 
 const AREAS = [
@@ -46,9 +47,7 @@ export default function ProgrammePage() {
             your spiritual life, develop your leadership, discover your purpose and set meaningful goals.
           </p>
           <div className={styles.heroActions}>
-            <Button asChild size="lg" className={styles.goldButton}>
-              <Link to="/apply">Apply for Mentorship</Link>
-            </Button>
+            <ApplyCta size="lg" className={styles.goldButton} />
           </div>
         </div>
       </section>
@@ -94,9 +93,7 @@ export default function ProgrammePage() {
         <div className={styles.ctaInner}>
           <h2 className={styles.ctaTitle}>Ready to begin your 30 days?</h2>
           <p className={styles.ctaText}>Places are limited. Create an account and apply today.</p>
-          <Button asChild size="lg" className={styles.goldButton}>
-            <Link to="/apply">Apply for Mentorship</Link>
-          </Button>
+          <ApplyCta size="lg" className={styles.goldButton} />
         </div>
       </section>
     </>
