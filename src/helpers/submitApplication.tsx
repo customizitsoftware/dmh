@@ -60,9 +60,12 @@ export async function submitApplication(v: ApplicationValues): Promise<void> {
     const message = err instanceof Error ? err.message : "";
     console.error("Application submit failed", message);
     if (message.toLowerCase().includes("duplicate")) {
-      throw new Error("You have already submitted an application with this account.");
+      throw new Error("You have already applied for the current programme with this account.");
     }
     if (message.toLowerCase().includes("network")) throw err;
+    if (message.toLowerCase().includes("applications are currently closed") || message.toLowerCase().includes("admin accounts")) {
+      throw new Error(message);
+    }
     throw new Error("We couldn't submit your application. Please check your connection and try again.");
   }
 }
