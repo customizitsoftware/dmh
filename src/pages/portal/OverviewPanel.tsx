@@ -4,7 +4,9 @@ import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
 import { Progress } from "../../components/Progress";
 import { Spinner } from "../../components/Spinner";
-import { rest, updateOwnProfile, useAuth } from "../../helpers/supabaseAuth";
+import { rest, rpc, updateOwnProfile, useAuth } from "../../helpers/supabaseAuth";
+import { fetchOpenProgramme } from "../../helpers/useOpenProgramme";
+import type { OpenProgramme } from "../../helpers/useOpenProgramme";
 import styles from "../../components/Dashboard.module.css";
 
 type Enrollment = {
@@ -15,7 +17,11 @@ type Enrollment = {
 type Announcement = { id: string; title: string; body: string; created_at: string };
 type LessonRow = { id: string; programme_id: string };
 
+type MyApp = { status: "pending" | "approved" | "rejected" };
+
 type PortalData = {
+  openProgramme: OpenProgramme | null;
+  application: MyApp | null;
   enrollments: Enrollment[];
   lessons: LessonRow[];
   completedIds: Set<string>;
@@ -43,15 +49,19 @@ export default function OverviewPanel() {
         );
         const enrollments = all.filter((e) => e.programmes);
         const ids = enrollments.map((e) => e.programme_id);
-        const [lessons, completions, announcements] = await Promise.all([
+        const [lessons, completions, announcements, openProgramme, apps] = await Promise.all([
           ids.length
             ? rest<LessonRow[]>(`/lessons?select=id,programme_id&programme_id=in.(${ids.join(",")})`)
             : Promise.resolve([] as LessonRow[]),
           rest<{ lesson_id: string }[]>(`/lesson_completions?select=lesson_id&user_id=eq.${uid}`),
           rest<Announcement[]>(`/announcements?select=id,title,body,created_at&order=created_at.desc&limit=5`),
+          fetchOpenProgramme(),
+          rpc<MyApp[]>("my_application").catch(() => [] as MyApp[]),
         ]);
         if (!cancelled) {
           setData({
+            openProgramme,
+            application: apps[0] ?? null,
             enrollments,
             lessons,
             completedIds: new Set(completions.map((c) => c.lesson_id)),
@@ -100,15 +110,50 @@ export default function OverviewPanel() {
             <h2 className={styles.cardTitle}>My programme</h2>
             {data.enrollments.length === 0 ? (
               <div className={styles.card}>
-                <p className={styles.muted}>
-                  Your account is ready, but you are not enrolled in a programme yet. Once your application is approved and the DMH
-                  team enrols you, your lessons, assignments and exams will appear here.
-                </p>
-                <div>
-                  <Button asChild size="sm">
-                    <Link to="/apply">Apply for Mentorship</Link>
-                  </Button>
-                </div>
+                {data.application ? (
+                  <>
+                    <div className={styles.spread}>
+                      <h3 className={styles.cardTitle}>Your application</h3>
+                      <span
+                        className={`${styles.badge} ${
+                          data.application.status === "approved"
+                            ? styles.badgeApproved
+                            : data.application.status === "rejected"
+                              ? styles.badgeRejected
+                              : styles.badgePending
+                        }`}
+                      >
+                        {data.application.status}
+                      </span>
+                    </div>
+                    <p className={styles.muted}>
+                      {data.application.status === "pending" &&
+                        "Your application is being reviewed. You will see your lessons, assignments and exams here once the DMH team enrols you."}
+                      {data.application.status === "approved" &&
+                        "Your application is approved. The DMH team will enrol you shortly, and your programme will appear here."}
+                      {data.application.status === "rejected" &&
+                        "Your application was not successful this time. Please contact the DMH team if you have questions."}
+                    </p>
+                  </>
+                ) : data.openProgramme ? (
+                  <>
+                    <h3 className={styles.cardTitle}>{data.openProgramme.title}</h3>
+                    <p className={styles.muted}>
+                      This programme is open for applications. Apply to be considered; once you are approved and enrolled, your lessons,
+                      assignments and exams will appear here.
+                    </p>
+                    <div>
+                      <Button asChild size="sm">
+                        <Link to="/apply">Apply for {data.openProgramme.title}</Link>
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <p className={styles.muted}>
+                    No programme is open for applications right now. When the DMH team opens the next programme, you will be able to apply
+                    here.
+                  </p>
+                )}
               </div>
             ) : (
               data.enrollments.map((en) => {
