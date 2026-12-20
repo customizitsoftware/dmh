@@ -29,12 +29,7 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link to="/" className={styles.brand} aria-label="DMH – Discipleship and Mentorship Hub, home">
-            <span className={styles.brandMark}>DMH</span>
-            <span className={styles.brandText}>
-              Discipleship and
-              <br />
-              Mentorship Hub
-            </span>
+            <img src="/logo.png" alt="DMH – Discipleship &amp; Mentorship Hub" className={styles.brandLogo} />
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Main">
@@ -113,7 +108,9 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            <span className={styles.footerMark}>DMH</span>
+            <span className={styles.footerLogoBox}>
+              <img src="/logo.png" alt="DMH – Discipleship &amp; Mentorship Hub" className={styles.footerLogo} />
+            </span>
             <p className={styles.footerTagline}>Grow in Christ. Discover Your Purpose. Fulfil God's Plan.</p>
           </div>
           <nav className={styles.footerLinks} aria-label="Footer">

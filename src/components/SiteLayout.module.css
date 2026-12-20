@@ -216,3 +216,22 @@
     justify-content: space-between;
   }
 }
+
+.brandLogo {
+  display: block;
+  height: 2.9rem;
+  width: auto;
+}
+
+.footerLogoBox {
+  display: inline-block;
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+}
+
+.footerLogo {
+  display: block;
+  height: 3.2rem;
+  width: auto;
+}
