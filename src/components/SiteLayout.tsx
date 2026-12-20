@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "./Button";
 import { homeForRole, signOut, useAuth } from "../helpers/supabaseAuth";
+import { isStaffRole } from "../helpers/useOpenProgramme";
 import styles from "./SiteLayout.module.css";
 
 const NAV_LINKS = [
@@ -20,6 +21,8 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
     setOpen(false);
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
+
+  const canApply = !isStaffRole(auth.profile?.role);
 
   const portalLabel =
     auth.profile && (auth.profile.role === "student" || auth.profile.role === "mentor") ? "My Portal" : "Admin";
@@ -55,9 +58,11 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
                 <Link to="/login">Log in</Link>
               </Button>
             )}
-            <Button asChild variant="primary" size="sm" className={styles.applyButton}>
-              <Link to="/apply">Apply</Link>
-            </Button>
+            {canApply && (
+              <Button asChild variant="primary" size="sm" className={styles.applyButton}>
+                <Link to="/apply">Apply</Link>
+              </Button>
+            )}
             <button
               type="button"
               className={styles.menuToggle}
@@ -82,9 +87,11 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
                 {l.label}
               </NavLink>
             ))}
-            <NavLink to="/apply" className={styles.mobileLink}>
-              Apply for Mentorship
-            </NavLink>
+            {canApply && (
+              <NavLink to="/apply" className={styles.mobileLink}>
+                Apply for Mentorship
+              </NavLink>
+            )}
             {auth.profile ? (
               <>
                 <NavLink to={homeForRole(auth.profile.role)} className={styles.mobileLink}>
@@ -116,7 +123,7 @@ export const SiteLayout = ({ children }: { children: React.ReactNode }) => {
           <nav className={styles.footerLinks} aria-label="Footer">
             <Link to="/about">About DMH</Link>
             <Link to="/programme">The Programme</Link>
-            <Link to="/apply">Apply for Mentorship</Link>
+            {canApply && <Link to="/apply">Apply for Mentorship</Link>}
           </nav>
         </div>
         <div className={styles.footerBar}>
