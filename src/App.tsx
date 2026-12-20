@@ -8,6 +8,7 @@ import SignupPage from "./pages/Signup";
 import ForgotPasswordPage from "./pages/ForgotPassword";
 import ResetPasswordPage from "./pages/ResetPassword";
 import PortalPage from "./pages/Portal";
+import ExamRoomPage from "./pages/portal/ExamRoom";
 import AdminPage from "./pages/Admin";
 import ProgrammePage from "./pages/Programme";
 import NotFoundPage from "./pages/NotFound";
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/portal" element={<PortalPage />} />
+        <Route path="/portal/exam/:examId" element={<ExamRoomPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
