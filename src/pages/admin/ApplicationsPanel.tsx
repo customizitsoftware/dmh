@@ -19,6 +19,7 @@ type App = {
   age: number | null;
   city_state: string | null;
   user_id: string | null;
+  programmes?: { title: string } | null;
   [key: string]: unknown;
 };
 
@@ -109,7 +110,7 @@ export default function ApplicationsPanel() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([rest<App[]>(`/applications?select=*&order=created_at.desc`), getActiveProgramme()])
+    Promise.all([rest<App[]>(`/applications?select=*,programmes(title)&order=created_at.desc`), getActiveProgramme()])
       .then(([rows, active]) => {
         if (cancelled) return;
         setApps(rows);
@@ -220,6 +221,7 @@ export default function ApplicationsPanel() {
               <div className={styles.appName}>{x.full_name}</div>
               <div className={styles.appMeta}>
                 {x.email} · {x.whatsapp_number} · {new Date(x.created_at).toLocaleDateString()}
+                {x.programmes?.title ? ` · ${x.programmes.title}` : ""}
               </div>
             </div>
             <span className={badgeClass(x.status)}>{x.status}</span>
