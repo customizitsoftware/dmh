@@ -9,6 +9,7 @@ import StudentsPanel from "./admin/StudentsPanel";
 import AssessmentsPanel from "./admin/AssessmentsPanel";
 import ExamsPanel from "./admin/ExamsPanel";
 import AnnouncementsPanel from "./admin/AnnouncementsPanel";
+import AttendancePanel from "./admin/AttendancePanel";
 import styles from "../components/Dashboard.module.css";
 import a from "../components/Academic.module.css";
 
@@ -17,6 +18,7 @@ const TABS = [
   { id: "programme", label: "Programme" },
   { id: "lessons", label: "Lessons" },
   { id: "students", label: "People" },
+  { id: "attendance", label: "Attendance" },
   { id: "assignments", label: "Assignments" },
   { id: "exams", label: "Exams" },
   { id: "announcements", label: "Announcements" },
@@ -55,6 +57,7 @@ function AdminInner() {
         {tab === "programme" && <ProgrammesPanel />}
         {tab === "lessons" && <LessonsPanel />}
         {tab === "students" && <StudentsPanel />}
+        {tab === "attendance" && <AttendancePanel />}
         {tab === "assignments" && <AssessmentsPanel />}
         {tab === "exams" && <ExamsPanel />}
         {tab === "announcements" && <AnnouncementsPanel />}
