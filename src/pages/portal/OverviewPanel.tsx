@@ -12,7 +12,7 @@ import styles from "../../components/Dashboard.module.css";
 type Enrollment = {
   programme_id: string;
   status: string;
-  programmes: { id: string; title: string; description: string | null } | null;
+  programmes: { id: string; title: string; description: string | null; handbook: string | null } | null;
 };
 type Announcement = { id: string; title: string; body: string; created_at: string };
 type LessonRow = { id: string; programme_id: string };
@@ -45,7 +45,7 @@ export default function OverviewPanel() {
       try {
         const uid = session.user.id;
         const all = await rest<Enrollment[]>(
-          `/enrollments?select=programme_id,status,programmes(id,title,description)&user_id=eq.${uid}&status=eq.active`,
+          `/enrollments?select=programme_id,status,programmes(id,title,description,handbook)&user_id=eq.${uid}&status=eq.active`,
         );
         const enrollments = all.filter((e) => e.programmes);
         const ids = enrollments.map((e) => e.programme_id);
@@ -167,6 +167,12 @@ export default function OverviewPanel() {
                       <span className={`${styles.badge} ${styles.badgeApproved}`}>Enrolled</span>
                     </div>
                     {en.programmes?.description && <p className={styles.muted}>{en.programmes.description}</p>}
+                    {en.programmes?.handbook && (
+                      <details>
+                        <summary style={{ cursor: "pointer", fontWeight: 600 }}>Programme guide: schedule, grading and attendance policy</summary>
+                        <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, marginTop: "0.75rem" }}>{en.programmes.handbook}</p>
+                      </details>
+                    )}
                     <Progress value={pct} />
                     <p className={styles.muted}>
                       {lessons.length === 0
