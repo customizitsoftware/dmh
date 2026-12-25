@@ -1,6 +1,51 @@
 import { rest, rpc } from "./supabaseAuth";
 
-export type Programme = { id: string; title: string; description: string | null; is_published: boolean; created_at: string };
+export type Programme = {
+  id: string;
+  title: string;
+  description: string | null;
+  handbook: string | null;
+  attendance_window_minutes: number;
+  is_published: boolean;
+  created_at: string;
+};
+
+export type DayType = "training" | "prayer" | "mentor_meeting" | "assessment" | "graduation";
+
+export const DAY_TYPES: { value: DayType; label: string }[] = [
+  { value: "training", label: "Training (live class)" },
+  { value: "prayer", label: "Fasting and corporate prayer" },
+  { value: "mentor_meeting", label: "Mentor meeting" },
+  { value: "assessment", label: "Final assessment" },
+  { value: "graduation", label: "Graduation" },
+];
+
+export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export function dayTypeLabel(t: string): string {
+  return DAY_TYPES.find((d) => d.value === t)?.label ?? t;
+}
+
+export type AttendanceStatus = "present" | "absent" | "excused";
+
+export type AttendanceRow = {
+  id: string;
+  lesson_id: string;
+  student_id: string;
+  status: AttendanceStatus;
+  joined_at: string | null;
+  marked_by: string | null;
+  marked_at: string | null;
+  note: string | null;
+};
+
+/** Attendance points out of 20: attended / required (excused days are left out) x 20. */
+export function attendancePoints(present: number, absent: number): { pct: number; points: number } {
+  const required = present + absent;
+  if (required === 0) return { pct: 0, points: 0 };
+  const pct = (present / required) * 100;
+  return { pct: Math.round(pct), points: Math.round((present / required) * 20 * 10) / 10 };
+}
 
 export type Lesson = {
   id: string;
@@ -15,6 +60,12 @@ export type Lesson = {
   practical_assignment: string | null;
   video_url: string | null;
   is_published: boolean;
+  week_number: number | null;
+  weekday: string | null;
+  day_type: DayType;
+  live_link: string | null;
+  session_at: string | null;
+  attendance_required: boolean;
 };
 
 export type Assessment = {
