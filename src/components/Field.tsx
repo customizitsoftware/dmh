@@ -1,10 +1,11 @@
 import React from "react";
 import a from "./Academic.module.css";
 
-export const Field = ({ label, full, children }: { label: string; full?: boolean; children: React.ReactNode }) => (
+export const Field = ({ label, full, hint, children }: { label: string; full?: boolean; hint?: string; children: React.ReactNode }) => (
   <label className={[a.field, full ? a.full : ""].filter(Boolean).join(" ")}>
     <span className={a.label}>{label}</span>
     {children}
+    {hint && <span className={a.hint}>{hint}</span>}
   </label>
 );
 

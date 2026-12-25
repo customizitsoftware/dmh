@@ -111,3 +111,14 @@
   border-top: 1px solid var(--border);
   margin: var(--spacing-2) 0;
 }
+
+.hint {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
