@@ -1,4 +1,5 @@
 import { Outlet, Route, Routes } from "react-router";
+import InstallPrompt from "./components/InstallPrompt";
 import SiteLayout from "./components/SiteLayout";
 import HomePage from "./pages/Home";
 import AboutPage from "./pages/About";
@@ -21,7 +22,9 @@ const Layout = () => (
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <InstallPrompt />
+      <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -36,6 +39,7 @@ export default function App() {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
