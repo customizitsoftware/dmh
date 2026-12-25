@@ -14,6 +14,8 @@ export default function ProgrammesPanel() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [handbook, setHandbook] = useState("");
+  const [window_, setWindow] = useState("15");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -22,6 +24,8 @@ export default function ProgrammesPanel() {
     setEditingId(null);
     setTitle("");
     setDescription("");
+    setHandbook("");
+    setWindow("15");
   };
 
   const save = async (e: React.FormEvent) => {
@@ -30,11 +34,21 @@ export default function ProgrammesPanel() {
       setError("Please give the programme a title.");
       return;
     }
+    const win = Number(window_);
+    if (!Number.isInteger(win) || win < 0 || win > 240) {
+      setError("The attendance window must be a whole number of minutes between 0 and 240.");
+      return;
+    }
     setBusy(true);
     setError(null);
     setMsg(null);
     try {
-      const body = { title: title.trim(), description: description.trim() || null };
+      const body = {
+        title: title.trim(),
+        description: description.trim() || null,
+        handbook: handbook.trim() || null,
+        attendance_window_minutes: win,
+      };
       if (editingId) {
         await rest(`/programmes?id=eq.${editingId}`, { method: "PATCH", body, prefer: "return=minimal" });
       } else {
@@ -88,8 +102,20 @@ export default function ProgrammesPanel() {
         <Field label="Title">
           <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="30-Day Mentorship Journey" />
         </Field>
-        <Field label="Description">
+        <Field label="Short description" hint="One or two sentences shown on the application page and in the portal.">
           <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
+        </Field>
+        <Field
+          label="Programme guide (shown to enrolled students)"
+          hint="The overview, grading breakdown and attendance policy. Students read this in their portal. Plain text; use blank lines between sections."
+        >
+          <Textarea value={handbook} onChange={(e) => setHandbook(e.target.value)} rows={12} />
+        </Field>
+        <Field
+          label="Attendance window (minutes)"
+          hint="A student who joins the live session within this many minutes of its start time is marked present automatically. After that they stay absent unless you mark them."
+        >
+          <Input type="number" min={0} max={240} value={window_} onChange={(e) => setWindow(e.target.value)} />
         </Field>
         {error && <p className={styles.error}>{error}</p>}
         {msg && <p className={styles.success}>{msg}</p>}
@@ -142,6 +168,8 @@ export default function ProgrammesPanel() {
                 setEditingId(p.id);
                 setTitle(p.title);
                 setDescription(p.description ?? "");
+                setHandbook(p.handbook ?? "");
+                setWindow(String(p.attendance_window_minutes ?? 15));
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
